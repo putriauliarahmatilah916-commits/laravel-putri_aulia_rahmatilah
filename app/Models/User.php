@@ -10,7 +10,6 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
@@ -45,5 +44,23 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /*
+    |----------------------------------------
+    | RELATIONSHIPS
+    |----------------------------------------
+    */
+
+    // User punya banyak order
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    // User punya banyak activity log
+    public function activityLogs()
+    {
+        return $this->hasMany(ActivityLog::class);
     }
 }
